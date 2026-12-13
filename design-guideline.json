@@ -1,0 +1,142 @@
+{
+  "app_name": "नेपाल आपतकालीन सूचना (Nepal Emergency Alert)",
+  "personality": "7 Dark-First Utility DARK",
+  "personality_one_liner": "Command-center high-visibility emergency broadcast system for Nepal citizens and government administrators, prioritizing instant audio-alert playback and reliable phone-number/app message delivery.",
+  "color": {
+    "surface": "#0E1116",
+    "onSurface": "#F0F2F5",
+    "surfaceSecondary": "#171C23",
+    "onSurfaceSecondary": "#FAFAFC",
+    "surfaceTertiary": "#212833",
+    "onSurfaceTertiary": "#FFFFFF",
+    "surfaceInverse": "#FFFFFF",
+    "onSurfaceInverse": "#0E1116",
+    "brand": "#FF5722",
+    "brandPrimary": "#FF5722",
+    "onBrandPrimary": "#FFFFFF",
+    "brandSecondary": "#E64A19",
+    "onBrandSecondary": "#FFFFFF",
+    "brandTertiary": "rgba(255, 87, 34, 0.15)",
+    "onBrandPrimaryText": "#FF5722",
+    "success": "#2E7D32",
+    "onSuccess": "#FFFFFF",
+    "warning": "#F57C00",
+    "onWarning": "#FFFFFF",
+    "error": "#D32F2F",
+    "onError": "#FFFFFF",
+    "info": "#0288D1",
+    "onInfo": "#FFFFFF",
+    "border": "#2C3542",
+    "borderStrong": "#FF5722",
+    "divider": "#1F2630",
+    "muted": "#94A3B8",
+    "onBrand": "#FFFFFF"
+  },
+  "typography": {
+    "displayFontFamily": "BarlowCondensed_700Bold",
+    "textFontFamily": "Inter_400Regular",
+    "scale": {
+      "sm": 12,
+      "base": 14,
+      "lg": 16,
+      "xl": 20,
+      "2xl": 24
+    }
+  },
+  "spacing": {
+    "rule": "Generous vertical rhythm with compact utility padding for critical dashboard cards",
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "2xl": 32,
+    "3xl": 48
+  },
+  "radius_tokens": {
+    "sm": 6,
+    "md": 12,
+    "lg": 20,
+    "pill": 999
+  },
+  "shadow_tier": 0,
+  "navigation": "bottom_tabs",
+  "icon_set": "Ionicons",
+  "glassmorphism": {
+    "enabled": false,
+    "do's": [
+      "Use solid high-contrast surfaces for emergency clarity",
+      "Keep text and status indicators crisp and legible under low light"
+    ],
+    "dont's": [
+      "Never use blur or low-contrast transparent layers on emergency triggers",
+      "Avoid pastel or muted tones for active warnings"
+    ]
+  },
+  "platform_libraries": {
+    "glass": {
+      "ios": "expo-blur",
+      "android": "expo-blur",
+      "low_end_android_fallback": "solid surfaceSecondary"
+    },
+    "image": "expo-image",
+    "blur": "expo-blur",
+    "bottom_sheet": "@gorhom/bottom-sheet",
+    "animation": "react-native-reanimated",
+    "gesture": "react-native-gesture-handler"
+  },
+  "screens": [
+    {
+      "name": "CitizenAlertFeed",
+      "purpose": "Live stream of emergency voice alerts issued by the government in Nepali, featuring automatic audio playback upon receipt and manual replay.",
+      "states": {
+        "loading": "Centered emergency pulse spinner with Nepali status text",
+        "empty": "No active emergency alerts in your region. Stay safe.",
+        "error": "Failed to connect to broadcast server. Retry connection."
+      },
+      "layout": "Sticky emergency status header at top with live pulse badge, followed by priority active voice alert banner with audio player, and a chronological list of recent disaster & public safety alerts."
+    },
+    {
+      "name": "AdminBroadcastDashboard",
+      "purpose": "Authorized government staff control panel to compose voice alerts, upload audio files, manage citizen recipient phone numbers, and dispatch simultaneous broadcasts.",
+      "states": {
+        "loading": "Loading broadcast stats and recipient roster",
+        "empty": "No broadcasts sent yet. Create your first voice alert above.",
+        "error": "Unable to reach gateway. Check network."
+      },
+      "layout": "Quick broadcast dispatch card at top with title, urgency selector, audio file picker/uploader, and recipient group selector, followed by active broadcast history and delivery status analytics."
+    },
+    {
+      "name": "CitizenDirectory",
+      "purpose": "Manage citizen registration by mobile number and manual recipient group lists for SMS and voice alert delivery.",
+      "states": {
+        "loading": "Loading registered citizen directory",
+        "empty": "No citizen phone numbers registered yet. Add numbers manually.",
+        "error": "Failed to load recipient directory."
+      },
+      "layout": "Search bar and 'Add Citizen' button at top, followed by list of registered phone numbers with verification badge, region tag, and delete/edit actions."
+    },
+    {
+      "name": "AlertHistoryAnalytics",
+      "purpose": "Comprehensive audit log of past government notifications with delivery confirmation rates across phone numbers and app push channels.",
+      "states": {
+        "loading": "Loading broadcast transmission logs",
+        "empty": "No transmission history available.",
+        "error": "Could not retrieve alert logs."
+      },
+      "layout": "Summary metric cards at top (Total Sent, Delivered SMS, App Reach, Audio Plays), followed by expandable itemized logs showing exact timestamps and recipient counts."
+    }
+  ],
+  "images": {
+    "nepal_emblem": {
+      "url": "https://images.unsplash.com/photo-1544735716-392fe2489ffa?q=80&w=400&auto=format&fit=crop",
+      "alt": "Nepal Government Emblem Atmosphere"
+    },
+    "emergency_hero": {
+      "url": "https://images.unsplash.com/photo-1584438784894-089d6a62b8fa?q=80&w=800&auto=format&fit=crop",
+      "dark": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop",
+      "alt": "Emergency Broadcast Alert Visual"
+    }
+  },
+  "instructions_to_main_agent": "Build a fully functional React Native Expo mobile application in TypeScript for the Nepal Government Emergency Voice-Alert Broadcast System ('नेपाल आपतकालीन सूचना'). Implement 4 main screens matching the specifications: CitizenAlertFeed, AdminBroadcastDashboard, CitizenDirectory, and AlertHistoryAnalytics. Use Dark-First Utility theme with high contrast emergency orange (#FF5722) and deep carbon backgrounds. Ensure audio alerts play automatically upon receipt with voice playback simulation in Nepali. Provide complete manual recipient management, audio file upload simulation, and real-time push notification broadcast simulation. Adhere strictly to mobile-native safe areas, touch targets ≥ 44pt, and zero banned colors."
+}
